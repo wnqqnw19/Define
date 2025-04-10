@@ -1,5 +1,3 @@
-import NewsLatterBox from "./NewsLatterBox";
-
 const Contact = () => {
   return (
     <section
@@ -13,7 +11,7 @@ const Contact = () => {
               Ready to unlock your catalog?
             </p>
 
-            <div className="flex flex-col gap-10 text-xl sm:text-2xl">
+            <div className="flex flex-col gap-10 text-xl sm:text-2xl text-black">
               <p className="font-bold">Request a personalized quote today!</p>
               <p className="font-medium">
                 Enjoy quick response times and custom solutions tailored to your
@@ -22,7 +20,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="text-base font-medium">
+            <div className="text-base font-medium text-black">
               Email:{" "}
               <a href="mailto:hello@defineinc.io" className="text-[#575fd1]">
                 hello@defineinc.io
@@ -119,9 +117,6 @@ const Contact = () => {
               </div>
             </form>
           </div>
-          {/* <div className="w-full px-4 lg:w-5/12 xl:w-4/12">
-            <NewsLatterBox />
-          </div> */}
         </div>
       </div>
     </section>

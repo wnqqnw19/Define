@@ -5,7 +5,7 @@ const WhoItsfor = () => {
   return (
     <section className="h-full px-3 pb-10 sm:h-[560px] sm:pt-20">
       <div className="container my-14 flex h-full flex-col justify-between gap-5 md:flex-row">
-        <div className="flex flex-col">
+        <div className="flex flex-col text-black">
           <div className="text-3xl font-bold sm:text-[37px]">
             <span className="text-[#3f48cc]">Who</span> It's for
           </div>

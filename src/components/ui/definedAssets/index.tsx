@@ -11,11 +11,11 @@ const checklistItems = [
 
 const DefinedAssets = () => {
   return (
-    <section className="h-full pb-5 sm:pb-10 sm:h-[560px] sm:pt-10">
+    <section className="h-full pb-5 sm:pb-10 sm:pt-10">
       <div className="container my-14 flex h-full flex-col gap-5 md:flex-row">
         <div className="flex flex-col justify-center gap-6">
           <div className="flex flex-col gap-3 text-center text-3xl font-bold sm:text-start sm:text-[37px]">
-            <p>Every asset you </p>
+            <p className="text-black">Every asset you </p>
             <p className="text-[#3f48cc]">define gets:</p>
           </div>
           <div className="space-y-3 rounded-lg bg-gray-50">
@@ -24,9 +24,9 @@ const DefinedAssets = () => {
                 <svg
                   fill="none"
                   stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="3"
                   className="mr-4 h-5 w-5 flex-shrink-0 text-[#5bd165]"
                   viewBox="0 0 24 24"
                 >
@@ -41,7 +41,7 @@ const DefinedAssets = () => {
           </div>
         </div>
 
-        <div className="relative w-full sm:w-[45%]">
+        <div className="relative w-full sm:w-[650px] sm:h-[450px]">
           <Image
             src={UnsplashBottomImg}
             alt="Unsplash Bottom Image"

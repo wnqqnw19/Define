@@ -1,14 +1,14 @@
 import { Metadata } from "next";
-import Hero from "@/components/Hero";
-import Contact from "@/components/Contact";
-import WhoItsfor from "@/components/WhoItsFor/page";
-import ScrollUp from "@/components/Common/ScrollUp";
-import AboutSection from "@/components/About/AboutSection";
-import DefinedAssets from "@/components/DefinedAssets/page";
+import Hero from "@/components/ui/hero";
+import Contact from "@/components/ui/contact";
+import WhoItsfor from "@/components/ui/whoItsfor";
+import ScrollUp from "@/components/common/ScrollUp";
+import AboutSection from "@/components/ui/about";
+import DefinedAssets from "@/components/ui/definedAssets";
 
 export const metadata: Metadata = {
-  title: "Free Next.js Template for Startup and SaaS",
-  description: "This is Home for Startup Nextjs Template",
+  title: "Define",
+  description: "Define is built in collaboration with IP attorneys, creators, and digital rights experts actively shaping the future of enforceable content ownership.",
 };
 
 export default function Home() {

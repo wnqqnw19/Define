@@ -44,7 +44,7 @@ const Hero = () => {
 
       <section className="py-12">
         <div className="container flex flex-col items-center justify-center gap-6 md:flex-row md:justify-around">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 text-black">
             <p className="mb-4 text-[26px] font-bold sm:mb-0 sm:text-[40px]">
               <span className="text-[#3f48cc]">Creative IP</span> is broken.
             </p>

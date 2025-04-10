@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import NewsLatterBox from "../Contact/NewsLatterBox";
+import NewsLatterBox from "../contact/NewsLatterBox";
 
 const Footer = () => {
   return (

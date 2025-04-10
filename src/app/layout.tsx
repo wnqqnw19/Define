@@ -1,9 +1,10 @@
 "use client";
 
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import ScrollToTop from "@/components/ScrollToTop";
+import Footer from "@/components/ui/footer";
+import Header from "@/components/ui/header";
+import ScrollToTop from "@/components/scrollToTop";
 import { Inter } from "next/font/google";
+import { SessionProvider } from "next-auth/react";
 import "node_modules/react-modal-video/css/modal-video.css";
 import "../styles/index.css";
 
@@ -19,12 +20,14 @@ export default function RootLayout({
       <head />
 
       <body className={`bg-[#FCFCFC] dark:bg-black ${inter.className}`}>
-        <Providers>
-          <Header />
-          {children}
-          <Footer />
-          <ScrollToTop />
-        </Providers>
+        <SessionProvider>
+          <Providers>
+            <Header />
+            {children}
+            <Footer />
+            <ScrollToTop />
+          </Providers>
+        </SessionProvider>
       </body>
     </html>
   );

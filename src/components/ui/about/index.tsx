@@ -7,7 +7,7 @@ const AboutSection = () => {
     <section className="bg-gradient-to-tr from-[#e3f4fa] to-[#f1eaf7] pb-11 pt-11 md:py-20 lg:pb-20 lg:pt-16">
       <div className="container flex flex-col gap-1">
         <div className="flex w-full justify-center text-center">
-          <p className="max-w-[300px] pb-7 text-[26px] font-bold sm:max-w-none sm:pb-10 sm:text-[38px]">
+          <p className="max-w-[300px] pb-7 text-[26px] text-black font-bold sm:max-w-none sm:pb-10 sm:text-[38px]">
             Digital IP, with Rights Built In
           </p>
         </div>
