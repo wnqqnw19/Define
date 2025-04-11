@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { User } from "next-auth";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import menuData from "./MenuData";
 import { UserAccountNav } from "@/components/common/UserAccountNav";
@@ -46,7 +45,7 @@ const Header = () => {
   return (
     <>
       <header
-        className={`header left-0 top-0 z-50 flex w-full items-center ${
+        className={`header left-0 top-0 z-50 flex w-full items-center border-b border-gray-200 ${
           sticky
             ? "fixed z-[9999] bg-white !bg-opacity-80 shadow-sticky backdrop-blur-sm transition dark:bg-gray-dark dark:shadow-sticky-dark"
             : "absolute  bg-transparent"
@@ -70,7 +69,7 @@ const Header = () => {
                 />
               </Link>
             </div>
-            <div className="flex w-full items-center justify-between px-4">
+            <div className="flex w-full items-center justify-end md:gap-14 px-4">
               <div>
                 <button
                   onClick={navbarToggleHandler}
@@ -108,7 +107,7 @@ const Header = () => {
                         {menuItem.path ? (
                           <Link
                             href={menuItem.path}
-                            className={`flex py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 ${
+                            className={`flex py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 font-bold ${
                               usePathName === menuItem.path
                                 ? "text-primary dark:text-white"
                                 : "text-dark hover:text-primary dark:text-white/70 dark:hover:text-white"
@@ -157,7 +156,7 @@ const Header = () => {
                 </nav>
               </div>
 
-              <div className="flex items-center justify-end pr-16 lg:pr-0 z-50">
+              <div className="flex items-center justify-end pr-16 lg:pr-0">
                 {session ? (
                   <UserAccountNav user={session.user} />
                 ) : (

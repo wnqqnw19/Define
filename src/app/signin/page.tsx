@@ -13,7 +13,7 @@ const SigninPage = () => {
   const handleGoogleSignIn = async () => {
     setSignInClicked(true);
     try {
-      await signIn("google", { callbackUrl: "/home" });
+      await signIn("google", { callbackUrl: "/user-setup" });
       setTimeout(() => {
         signInModal.onClose();
       }, 1000);
