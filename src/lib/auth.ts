@@ -33,7 +33,7 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async redirect({ url, baseUrl }) {
       // Redirect to / after login
-      return "/user-setup";
+      return "/verification-options";
     },
     async session({ session, user }) {
       // Attach the user ID to the session object (optional)

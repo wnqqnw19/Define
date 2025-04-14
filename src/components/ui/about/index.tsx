@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import AboutSectionImg from "@/assets/images/left-img.jpg";
 const AboutSection = () => {
+  
   return (
     <section className="bg-gradient-to-tr from-[#e3f4fa] to-[#f1eaf7] pb-11 pt-11 md:py-20 lg:pb-20 lg:pt-16">
       <div className="container flex flex-col gap-1">

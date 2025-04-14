@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.custom-text-32 {
+  @apply text-xl sm:text-[32px] leading-[30px] sm:leading-[42px] font-medium sm:font-bold;
+}
+
+.custom-text-bold-24 {
+  @apply text-xl sm:text-2xl md:text-2xl leading-[30px] sm:leading-[38px] font-bold;
+}
+
+.box-select-gradient-border {
+  @apply relative z-[1] rounded-[15px] bg-gray-400;
+}
