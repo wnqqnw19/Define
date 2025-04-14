@@ -19,14 +19,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const showFooter = !pathname.includes("main");
+  const showFooter = pathname === "/";
 
   return (
     <html suppressHydrationWarning lang="en">
       <head />
 
       <body
-        className={`mt-[70px] bg-[#FCFCFC] dark:bg-black ${inter.className}`}
+        className={`mt-[100px] bg-[#FCFCFC] dark:bg-black ${inter.className}`}
       >
         <NextAuthProvider>
           <Providers>

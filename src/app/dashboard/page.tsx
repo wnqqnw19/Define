@@ -4,11 +4,16 @@ import React, { useState } from "react";
 import Container from "@mui/material/Container";
 import Button from "@mui/material/Button";
 import UploadModal from "@/components/modal/UploalModal";
+import { useRouter } from "next/navigation";
 
 const Main = () => {
   const [creatorName, setCreatorName] = useState("");
   const [openUploadAsset, setOpenUploadAsset] = useState(false);
+  const router = useRouter();
 
+  const handleUploadNewAsset = () => {
+    router.push("/asset/upload");
+  };
   return (
     <Container
       className="-my-[100px] flex w-full items-center justify-center"
@@ -23,9 +28,9 @@ const Main = () => {
             Ready to Define your IP?
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:space-x-4 sm:flex-row sm:gap-0 w-[250px] sm:w-full">
+        <div className="flex w-[250px] flex-col gap-3 sm:w-full sm:flex-row sm:gap-0 sm:space-x-4">
           <Button
-            onClick={() => setOpenUploadAsset(true)}
+            onClick={handleUploadNewAsset}
             variant="contained"
             className="text-base font-medium"
           >
