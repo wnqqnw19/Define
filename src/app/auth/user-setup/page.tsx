@@ -7,8 +7,13 @@ import { UserFormData } from "@/types/user";
 import countries from "@/data/contries";
 import { RegisterUserSetup } from "@/lib/actions";
 
+import Button from "@mui/material/Button";
+import SaveIcon from "@mui/icons-material/Save";
+
 const UserSetup = () => {
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState<UserFormData>({
     firstName: "",
     middleName: "",
@@ -108,14 +113,16 @@ const UserSetup = () => {
   };
 
   const handleClickSignUp = async () => {
+    setLoading(true);
     const isSuccess = await handleSubmit();
+    setLoading(false);
     if (isSuccess) {
       router.push("/auction/create");
     }
   };
 
   return (
-    <div className="container flex flex-col-reverse gap-2 pt-[30px] pb-[70px] sm:pb-[100px] md:flex-row ">
+    <div className="container flex flex-col-reverse gap-2 pb-[70px] pt-[30px] sm:pb-[100px] md:flex-row ">
       <div className="mt-11 w-full md:w-1/2">
         <div className="max-w-[600px]">
           {" "}
@@ -510,12 +517,17 @@ const UserSetup = () => {
               </div>
             </div>
           </form>
-          <button
+          <Button
+            color="primary"
             onClick={handleClickSignUp}
-            className="my-5 w-full rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700"
+            loading={loading}
+            loadingPosition="start"
+            startIcon={<SaveIcon />}
+            variant="contained"
+            style={{marginTop: 40}}
           >
             Register
-          </button>{" "}
+          </Button>
         </div>
       </div>
       <div className="w-full md:w-1/2">

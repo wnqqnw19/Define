@@ -27,7 +27,7 @@ export default function KYCPage() {
   });
 
   return (
-    <div className="container -mt-[50px] flex h-[calc(100vh-100px)] items-center justify-center md:-mt-[100px]">
+    <div className="container -mt-[50px] flex h-[calc(100vh-100px)] items-center justify-center md:-pt-[100px]">
       <div>
         <h1 className="mb-4 text-2xl font-bold text-center">Verify Your Identity</h1>
         <button
