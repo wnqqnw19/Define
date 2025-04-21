@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyrightSection } from "@/components/CopyrightSection";
 import { Container } from "@mui/material";
 import React from "react";
 import { useState } from "react";
@@ -15,6 +16,7 @@ const assetTypes = [
 
 const UploadAssetForm = () => {
   const [files, setFiles] = useState<File[]>([]);
+  const [selectedType, setSelectedType] = useState("");
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -26,15 +28,22 @@ const UploadAssetForm = () => {
     e.preventDefault();
   };
 
+  const handleTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    if (e.target.value) {
+      setSelectedType(e.target.value);
+    }
+  };
+
   return (
-    <Container className="md:py-20">
+    <div className="flex flex-col justify-between gap-3 px-20 md:py-20 lg:flex-row">
+      {/* upload new asset */}
       <div
-        className="flex w-1/2 items-start justify-center"
+        className="flex w-1/2 items-start justify-center px-10"
         style={{ height: "calc(100vh - 100px)" }}
       >
         <form
           onSubmit={handleSubmit}
-          className="mx-auto w-full space-y-6 border border-gray-500 bg-white px-5 py-10 shadow-md rounded-lg"
+          className="mx-auto w-full space-y-6 rounded-lg border border-gray-500 bg-white px-5 py-10 shadow-md"
         >
           <div className="flex flex-col space-y-6">
             <div className="flex flex-col gap-2">
@@ -64,6 +73,7 @@ const UploadAssetForm = () => {
               <select
                 name="type"
                 required
+                onChange={handleTypeChange}
                 className="mt-1 block w-full rounded border p-2"
               >
                 <option value="">Select a type</option>
@@ -83,8 +93,82 @@ const UploadAssetForm = () => {
           </button>
         </form>
       </div>
-      <div className="w-1/2"></div>
-    </Container>
+      {/* select copyright */}
+      <div className="flex h-full w-1/2 flex-col gap-2 px-2">
+        {selectedType === "Music" && (
+          <>
+            <CopyrightSection
+              checked={true}
+              title="Composition (melody/lyrics)"
+              legalTemplate="Define Musical Composition Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={true}
+              title="Sound Recording"
+              legalTemplate="Define Musical Performance Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={true}
+              title="Cover Art"
+              legalTemplate="Define Cover Art Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={false}
+              title="Sample/Remix Rights"
+              legalTemplate=""
+              contractUploadText=""
+            />
+          </>
+        )}
+        {selectedType === "Visual Art" && (
+          <>
+            <CopyrightSection
+              checked={true}
+              title="Original Artwork"
+              legalTemplate="Define Musical Composition Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={true}
+              title="Model Release"
+              legalTemplate="Define Musical Performance Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={true}
+              title="Commercial License for Use"
+              legalTemplate="Define Cover Art Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+          </>
+        )}
+        {selectedType === "Photography" && (
+          <>
+            <CopyrightSection
+              checked={true}
+              title="Original Photography"
+              legalTemplate="Define Musical Composition Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={true}
+              title="Model Release"
+              legalTemplate="Define Musical Performance Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+            <CopyrightSection
+              checked={true}
+              title="Commercial License for Use"
+              legalTemplate="Define Cover Art Copyright.pdf"
+              contractUploadText="Upload contract [.pdf]"
+            />
+          </>
+        )}
+      </div>
+    </div>
   );
 };
 

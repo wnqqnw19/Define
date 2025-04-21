@@ -23,7 +23,7 @@ const SigninPage = () => {
   };
   return (
     <>
-      <section className="relative z-10 overflow-hidden pb-16 pt-36 md:pb-20 lg:pb-28 lg:pt-[180px]">
+      <section className="relative z-10 overflow-hidden pb-1 pt-1 md:pb-2 lg:pb-10 lg:pt-14">
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
             <div className="w-full px-4">

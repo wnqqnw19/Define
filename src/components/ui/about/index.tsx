@@ -45,7 +45,7 @@ const AboutSection = () => {
 
               <ul className="mb-10 list-disc space-y-4 pl-4 sm:pl-10">
                 <li className="ttext-[17px] font-normal leading-relaxed sm:text-[19px] sm:font-medium">
-                  <span className="font-bold">DefineEnforce</span> – Our core
+                  <span className="font-bold">Define Enforce</span> – Our core
                   smart contract layer that guarantees royalties, licensing
                   rules, and payment enforcement for every asset minted on
                   Define
@@ -53,12 +53,12 @@ const AboutSection = () => {
                     href="#"
                     className="pl-2 text-blue-600 underline hover:text-blue-800"
                   >
-                    Learn More about DefineEnforce
+                    Learn More about Define Enforce
                   </a>
                 </li>
                 <li className="text-[17px] font-normal leading-relaxed sm:text-[19px] sm:font-medium">
                   <span className="font-bold">ScalpProof</span> – A resale
-                  enforcement tool built on DefineEnforce, used for event
+                  enforcement tool built on Define Enforce, used for event
                   tickets, experiences, and secondary media markets
                 </li>
               </ul>

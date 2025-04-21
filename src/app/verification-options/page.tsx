@@ -69,15 +69,16 @@ const VerificationOptions = () => {
   );
 
   const handleClickNextBtn = () => {
-    if (selectedCardIndex === 0) {
-      router.push(`/auth/kyc_aml`);
-    } else if (selectedCardIndex === 1) {
-      router.push(`/auth/base_signup`);
-    } else if (selectedCardIndex === 2) {
-      router.push(`/user-setup`);
-    } else {
-      console.log("No card selected.");
-      return;
+    switch (selectedCardIndex) {
+      case 0:
+        router.push(`/auth/kyc-aml`);
+        break;
+      case 1:
+        router.push(`/auth/kyc`);
+        break;
+      case 2:
+        router.push(`/auth/user-setup`);
+        break;
     }
   };
 
@@ -93,10 +94,10 @@ const VerificationOptions = () => {
 
   return (
     <>
-      <div className="container relative z-30 mx-auto pt-9 sm:mt-[100px] sm:pt-11">
+      <div className="container relative z-30 mx-auto pb-10 pt-9 sm:mt-[100px] sm:pt-11">
         <div className="mx-auto flex max-w-[1140px] flex-col gap-16 px-4 lg:px-0">
           <div className="border-gray flex h-fit w-full flex-col gap-[10px] rounded-2xl border px-6 py-10 shadow-[2px_2px_4px_rgba(0,0,0,0.25)]">
-            <div className="prose max-w-none text-[18px] text-gray-800 flex flex-col gap-2">
+            <div className="prose flex max-w-none flex-col gap-2 text-[18px] text-gray-800">
               <p className="text-xl font-bold">To Our Define Users:</p>
               <p>
                 To protect creators, enforce royalties, and ensure ownership is
@@ -111,7 +112,9 @@ const VerificationOptions = () => {
                 <li>Prevent fraudulent or misattributed uploads</li>
                 <li>
                   Enforce licensing rules and payouts via{" "}
-                  <span className="text-blue-600 underline">DefineEnforce</span>
+                  <span className="text-blue-600 underline">
+                    Define Enforce
+                  </span>
                 </li>
                 <li>
                   Comply with U.S. and international digital asset regulations
@@ -131,47 +134,49 @@ const VerificationOptions = () => {
               </p>
             </div>
           </div>
-          <div className="flex flex-col justify-center gap-16">
-            <p className="text-center text-xl font-medium leading-[30px] sm:text-[32px] sm:font-bold sm:leading-[42px]">
-              Select Sign-Up Type
-            </p>
-            <div className="flex gap-6">
-              {kycCardData.map((card, index) => (
-                <div
-                  key={index}
-                  className={`cursor-pointer rounded-2xl p-px ${
-                    card.isSelected
-                      ? "box-select-gradient-border"
-                      : "box-gradient-border"
-                  } flex items-center justify-center bg-gradient-to-r from-[#FEE40332] to-[#F2642332] shadow-md`}
-                  onClick={() => handleClickSignUpType(index)}
-                >
-                  <div className="relative flex h-[250px] w-[364px] flex-col gap-6 rounded-2xl bg-white p-6 text-start">
-                    <p className="text-xl font-bold leading-[30px] sm:text-2xl sm:leading-[38px] md:text-2xl">
-                      {card.title}
-                    </p>
-                    <div className="flex flex-col gap-3">
-                      {card.features.map((feature, index) => (
-                        <div
-                          key={index}
-                          className="flex items-start gap-[10px]"
-                        >
-                          <Image
-                            src={feature.icon}
-                            alt={feature.alt}
-                            width={24}
-                            height={24}
-                            className="min-w-6"
-                          />
-                          <p className="text-normal-18 max-w-[227px]">
-                            {feature.text}
-                          </p>
-                        </div>
-                      ))}
+          <div className="flex flex-col justify-center gap-8">
+            <div className="flex flex-col gap-16">
+              <p className="text-center text-xl font-medium leading-[30px] sm:text-[32px] sm:font-bold sm:leading-[42px]">
+                Select Sign-Up Type
+              </p>
+              <div className="flex gap-6">
+                {kycCardData.map((card, index) => (
+                  <div
+                    key={index}
+                    className={`cursor-pointer rounded-2xl p-px ${
+                      card.isSelected
+                        ? "box-select-gradient-border"
+                        : "box-gradient-border"
+                    } flex items-center justify-center bg-gradient-to-r from-[#FEE40332] to-[#F2642332] shadow-md`}
+                    onClick={() => handleClickSignUpType(index)}
+                  >
+                    <div className="relative flex h-[250px] w-[364px] flex-col gap-6 rounded-2xl bg-white p-6 text-start">
+                      <p className="text-xl font-bold leading-[30px] sm:text-2xl sm:leading-[38px] md:text-2xl">
+                        {card.title}
+                      </p>
+                      <div className="flex flex-col gap-3">
+                        {card.features.map((feature, index) => (
+                          <div
+                            key={index}
+                            className="flex items-start gap-[10px]"
+                          >
+                            <Image
+                              src={feature.icon}
+                              alt={feature.alt}
+                              width={24}
+                              height={24}
+                              className="min-w-6"
+                            />
+                            <p className="text-normal-18 max-w-[227px]">
+                              {feature.text}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
             <div className="flex w-full justify-end md:pr-[174px] xl:pr-0">
               <Button

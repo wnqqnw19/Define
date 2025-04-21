@@ -115,7 +115,7 @@ const UserSetup = () => {
   };
 
   return (
-    <div className="container flex flex-col-reverse gap-2 py-[100px] sm:py-[120px] md:flex-row ">
+    <div className="container flex flex-col-reverse gap-2 pt-[30px] pb-[70px] sm:pb-[100px] md:flex-row ">
       <div className="mt-11 w-full md:w-1/2">
         <div className="max-w-[600px]">
           {" "}
