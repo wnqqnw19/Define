@@ -22,8 +22,8 @@ const Footer = () => {
                 </Link>
                 <div className="mb-9 text-base font-light leading-relaxed text-black">
                   <span className="font-medium"> We turn creative work </span>—
-                  music, video, art, writing—into legally-enforceable digital
-                  assets ready to be licensed, sold, and monetized in real time.
+                  {`music, video, art, writing—into legally-enforceable digital
+                  assets ready to be licensed, sold, and monetized in real time.`}
                 </div>
                 <div className="flex items-center">
                   <a
@@ -131,7 +131,7 @@ const Footer = () => {
                       href="/who_its_for"
                       className="mb-4 inline-block text-base text-primary underline duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
-                      WHO IT'S FOR
+                      WHO IT&apos;S FOR
                     </Link>
                   </li>
                   <li>

@@ -39,7 +39,7 @@ const PersonaVerification = ({
     return () => {
       document.body.removeChild(script);
     };
-  }, [templateId]);
+  }, [templateId, onComplete, onFail]);
 
   return null;
 };

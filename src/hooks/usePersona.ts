@@ -36,7 +36,7 @@ function usePersona({ config, onStart, onExit, onEvent, onComplete }) {
         },
       });
     },
-    [config, onStart, onComplete, onEvent],
+    [config, onStart, onExit, onComplete, onEvent], // ✅ now correct
   );
 
   return { openClient, status };

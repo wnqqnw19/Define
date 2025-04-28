@@ -6,13 +6,11 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import * as Icons from "@/components/ui/icons";
-import { useSearchParams } from "next/navigation";
 import { toast } from "@/hooks/use-toast";
 
 const SignupPage = () => {
   const signInModal = useSigninModal();
   const [signInClicked, setSignInClicked] = useState(false);
-  const searchParams = useSearchParams();
 
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
