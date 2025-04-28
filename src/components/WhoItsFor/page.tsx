@@ -7,7 +7,7 @@ const WhoItsfor = () => {
       <div className="container my-14 flex h-full flex-col justify-between gap-5 md:flex-row">
         <div className="flex flex-col">
           <div className="text-3xl font-bold sm:text-[37px]">
-            <span className="text-[#3f48cc]">Who</span> It's for
+            <span className="text-[#3f48cc]">Who</span> It&apos;s for
           </div>
           <p className="max-w-[550px] py-6 text-xl font-medium sm:py-8 sm:text-[25px]">
             Define helps you make more from the IP you already own.

@@ -131,7 +131,7 @@ const Footer = () => {
                       href="/who_its_for"
                       className="mb-4 inline-block text-base text-primary underline duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
-                      WHO IT'S FOR
+                      WHO IT&apos;S FOR
                     </Link>
                   </li>
                   <li>
