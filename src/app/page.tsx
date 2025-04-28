@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Hero from "@/components/Hero";
 import Contact from "@/components/Contact";
 import WhoItsfor from "@/components/WhoItsFor/page";
-import ScrollUp from "@/components/common/ScrollUp";
+import ScrollUp from "@/components/Common/ScrollUp";
 import AboutSection from "@/components/About/AboutSection";
 import DefinedAssets from "@/components/DefinedAssets/page";
 
