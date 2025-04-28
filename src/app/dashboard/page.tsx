@@ -15,10 +15,7 @@ const Main = () => {
     router.push("/asset/upload");
   };
   return (
-    <Container
-      className="-my-[100px] flex w-full items-center justify-center"
-      sx={{ mt: 4, height: "calc(100vh - 100px)" }}
-    >
+    <div className="container flex h-[calc(100vh-100px)] w-full items-center justify-center -mt-[50px] md:-mt-[100px]">
       <div className="space-y-8 text-center">
         <div className="flex flex-col space-y-6">
           <h1 className="text-4xl font-semibold">
@@ -43,7 +40,7 @@ const Main = () => {
         open={openUploadAsset}
         onClose={() => setOpenUploadAsset(false)}
       />
-    </Container>
+    </div>
   );
 };
 

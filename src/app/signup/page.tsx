@@ -6,10 +6,17 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import * as Icons from "@/components/ui/icons";
+import { useSearchParams } from "next/navigation";
+import { toast } from "@/hooks/use-toast";
 
 const SignupPage = () => {
   const signInModal = useSigninModal();
   const [signInClicked, setSignInClicked] = useState(false);
+  const searchParams = useSearchParams();
+
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  // const [password, setPassword] = useState("");
 
   const handleGoogleSignIn = async () => {
     setSignInClicked(true);
@@ -23,11 +30,37 @@ const SignupPage = () => {
     }
   };
 
+  async function onSubmit() {
+    setSignInClicked(true)
+    const signInResult = await signIn("email", {
+      email: email.toLowerCase(),
+      redirect: false,
+      callbackUrl: `/`,
+    }).catch((error) => {
+      console.error("Error during sign in:", error);
+    });
+
+    console.log("SingInResult:", signInResult);
+    setSignInClicked(false)
+    if (!signInResult || !signInResult?.ok) {
+      return toast({
+        title: "Something went wrong.",
+        description: "Your sign in request failed. Please try again.",
+        variant: "destructive",
+      });
+    }
+
+    return toast({
+      title: "Check your email",
+      description: "We sent you a login link. Be sure to check your spam too.",
+    });
+  }
+
   return (
     <>
       <section className="relative z-10 overflow-hidden">
         <div className="container">
-          <div className="-mx-4 flex flex-wrap">
+          <div className="-mx-4 flex flex-wrap mt-2 sm:mt-10">
             <div className="w-full px-4">
               <div className="mx-auto max-w-[500px] rounded bg-white px-6 py-10 shadow-three sm:p-[60px] dark:bg-dark">
                 <h3 className="mb-3 text-center text-2xl font-bold text-black sm:text-3xl dark:text-white">
@@ -86,7 +119,7 @@ const SignupPage = () => {
                   </p>
                   <span className="hidden h-[1px] w-full max-w-[60px] bg-body-color/50 sm:block"></span>
                 </div>
-                <form>
+                <div className="flex flex-col">
                   <div className="mb-8">
                     <label
                       htmlFor="name"
@@ -99,6 +132,7 @@ const SignupPage = () => {
                       type="text"
                       name="name"
                       placeholder="Enter your full name"
+                      onChange={(e) => setName(e.target.value)}
                       className="border-stroke w-full rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two dark:focus:border-primary dark:focus:shadow-none"
                     />
                   </div>
@@ -114,10 +148,11 @@ const SignupPage = () => {
                       type="email"
                       name="email"
                       placeholder="Enter your Email"
+                      onChange={(e) => setEmail(e.target.value)}
                       className="border-stroke w-full rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two dark:focus:border-primary dark:focus:shadow-none"
                     />
                   </div>
-                  <div className="mb-8">
+                  {/* <div className="mb-8">
                     <label
                       htmlFor="password"
                       className="mb-3 block text-sm text-dark dark:text-white"
@@ -129,9 +164,10 @@ const SignupPage = () => {
                       type="password"
                       name="password"
                       placeholder="Enter your Password"
+                      onChange={(e) => setPassword(e.target.value)}
                       className="border-stroke w-full rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 focus:border-primary dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two dark:focus:border-primary dark:focus:shadow-none"
                     />
-                  </div>
+                  </div> */}
                   <div className="mb-8 flex">
                     <label
                       htmlFor="checkboxLabel"
@@ -177,11 +213,14 @@ const SignupPage = () => {
                     </label>
                   </div>
                   <div className="mb-6">
-                    <button className="flex w-full items-center justify-center rounded-sm bg-primary px-9 py-4 text-base font-medium text-white shadow-submit duration-300 hover:bg-primary/90 dark:shadow-submit-dark">
+                    <button
+                      className="flex w-full items-center justify-center rounded-sm bg-primary px-9 py-4 text-base font-medium text-white shadow-submit duration-300 hover:bg-primary/90 dark:shadow-submit-dark"
+                      onClick={onSubmit}
+                    >
                       Sign up
                     </button>
                   </div>
-                </form>
+                </div>
                 <p className="text-center text-base font-medium text-body-color">
                   Already using Define?{" "}
                   <Link href="/signin" className="text-primary hover:underline">

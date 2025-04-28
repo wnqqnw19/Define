@@ -16,7 +16,7 @@ const assetTypes = [
 
 const UploadAssetForm = () => {
   const [files, setFiles] = useState<File[]>([]);
-  const [selectedType, setSelectedType] = useState("");
+  const [selectedType, setSelectedType] = useState("Music");
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -73,6 +73,7 @@ const UploadAssetForm = () => {
               <select
                 name="type"
                 required
+                defaultValue="Music"
                 onChange={handleTypeChange}
                 className="mt-1 block w-full rounded border p-2"
               >

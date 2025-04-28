@@ -117,7 +117,7 @@ const UserSetup = () => {
     const isSuccess = await handleSubmit();
     setLoading(false);
     if (isSuccess) {
-      router.push("/auction/create");
+      router.push("/dashboard");
     }
   };
 
