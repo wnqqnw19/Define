@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import menuData from "./MenuData";
-import { UserAccountNav } from "../../common/UserAccountNav";
+import { UserAccountNav } from "../../Common/UserAccountNav";
 
 const Header = () => {
   const { data: session } = useSession();

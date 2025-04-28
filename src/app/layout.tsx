@@ -3,7 +3,7 @@
 import "./global.css";
 import Footer from "@/components/ui/footer";
 import Header from "@/components/ui/header";
-import ScrollToTop from "@/components/scrollToTop";
+import ScrollToTop from "@/components/ScrollToTop";
 import { Inter } from "next/font/google";
 import { NextAuthProvider } from "@/context/AuthContext";
 import "node_modules/react-modal-video/css/modal-video.css";
